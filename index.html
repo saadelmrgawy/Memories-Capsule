@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="./assets/home/x3.png" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كبسولة الذكريات - منتج الذكريات الرقمية التفاعلية</title>
+  <link rel="icon" href="./assets/home/AIT-1.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- مكتبة Animate.css للانيميشن -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <!-- مكتبة WOW.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    :root {
+      --primary-color: #1E90FF;
+      --primary-hover: #4AA8FF;
+      --accent-color: #4169E1;
+      --golden-hover: #6495ED;
+      --text-color: #fff;
+      --bg-overlay: rgba(30, 144, 255, 0.1);
+      --form-bg: rgba(255, 255, 255, 0.1);
+      --input-bg: rgba(255, 255, 255, 0.795);
+      --input-hover: rgba(255,255,255,0.3);
+      --border-radius: 14px;
+      --card-bg: rgba(0, 0, 0, 0.7);
+      --mobile-breakpoint: 768px;
+      --tablet-breakpoint: 992px;
+      --section-bg: rgba(0, 0, 0, 0.8);
+      --blue-dark: #0D6EFD;
+      --blue-medium: #1E90FF;
+      --blue-light: #87CEEB;
+      --blue-highlight: #4AA8FF;
+      --gradient-blue: linear-gradient(135deg, #1E90FF, #0D6EFD, #0056B3);
+      --gradient-light-blue: linear-gradient(135deg, #4AA8FF, #1E90FF, #87CEEB);
+      --cloud-color: rgba(255, 255, 255, 0.8);
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #000 url('./assets/home/BG.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-color);
+      overflow-x: hidden;
+      font-size: 14px;
+      position: relative;
+    }
+    
+    /* تحسين الخلفية مع تأثير البلور */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(3px);
+      z-index: -2;
+    }
+    
+    /* شريط التنقل - يختفي في الموبايل */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 3%;
+      background: rgba(0, 0, 0, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid var(--blue-highlight);
+    }
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+    
+    .hashtag-section {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+    
+    .hashtag-section::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 25px;
+      width: 2px;
+      background: var(--blue-highlight);
+    }
+    
+    .logo-section img {
+      height: 50px;
+      width: auto;
+      transition: all 0.5s ease;
+      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+    }
+    
+    .logo-section img:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.3));
+    }
+    
+    .hashtag {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--blue-highlight);
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    
+    /* شخصية إكس التفاعلية */
+    .x-character {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      z-index: 99;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      animation: xFloat 3s ease-in-out infinite;
+    }
+
+    .x-character img {
+      width: 80px;
+      cursor: pointer;
+      transition: all 0.3s;
+      filter: drop-shadow(0 5px 15px rgba(30, 144, 255, 0.5));
+    }
+
+    .x-character:hover img {
+      transform: scale(1.1);
+      animation: xFloatHover 2s ease-in-out infinite;
+    }
+
+    .x-tooltip {
+      position: absolute;
+      bottom: 100%;
+      right: 0;
+      background: rgba(13, 110, 253, 0.95);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      width: 200px;
+      max-width: 90vw;
+      text-align: center;
+      font-size: 0.8em;
+      line-height: 1.4;
+      box-shadow: 0 5px 15px rgba(30, 144, 255, 0.3);
+      border: 1px solid var(--blue-highlight);
+      z-index: 1000;
+      white-space: normal;
+      word-wrap: break-word;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+    }
+
+    .x-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 10px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: rgba(13, 110, 253, 0.95) transparent transparent transparent;
+    }
+
+    .x-character.active .x-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    /* تأثيرات السحابة الرقمية */
+    .cloud-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .cloud {
+      position: absolute;
+      background: var(--cloud-color);
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.3;
+      animation: cloudFloat linear infinite;
+    }
+    
+    .cloud-small {
+      width: 100px;
+      height: 40px;
+    }
+    
+    .cloud-medium {
+      width: 150px;
+      height: 60px;
+    }
+    
+    .cloud-large {
+      width: 200px;
+      height: 80px;
+    }
+    
+    .digital-particle {
+      position: absolute;
+      font-family: 'FontAwesome';
+      color: var(--blue-light);
+      opacity: 0;
+      animation: digitalFloat 20s infinite;
+      font-size: 14px;
+    }
+    
+    @keyframes cloudFloat {
+      0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      50% { opacity: 0.5; }
+      100% { transform: translateY(-100vh) translateX(100px); opacity: 0.3; }
+    }
+    
+    @keyframes digitalFloat {
+      0% { opacity: 0; transform: translateY(0) translateX(0) scale(0.5); }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-100vh) translateX(200px) scale(1.5); }
+    }
+    
+    /* محتوى صفحة البرزنتيشن */
+    .presentation-page {
+      padding: 20px 3% 40px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    
+    .presentation-header {
+      text-align: center;
+      margin-bottom: 25px;
+      position: relative;
+    }
+    
+    .presentation-title {
+      font-size: 1.8rem;
+      color: var(--blue-highlight);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      background: var(--gradient-blue);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .presentation-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 3px;
+      background: var(--gradient-blue);
+      border-radius: 2px;
+    }
+    
+    .presentation-subtitle {
+      font-size: 1rem;
+      max-width: 100%;
+      margin: 15px auto;
+      line-height: 1.5;
+      color: var(--text-color);
+      background: rgba(13, 110, 253, 0.3);
+      padding: 10px;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--blue-medium);
+    }
+    
+    /* قسم المقدمة */
+    .intro-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 40px;
+      text-align: center;
+      background: var(--section-bg);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      border: 2px solid var(--blue-highlight);
+      box-shadow: 0 8px 20px rgba(30, 144, 255, 0.3);
+    }
+    
+    .intro-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    
+    .intro-logo {
+      height: 300px;
+      width: 300px;
+      transition: all 0.3s;
+      object-fit: contain;
+      border-radius: 15px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+    }
+    
+    .intro-logo:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--blue-highlight);
+    }
+    
+    .intro-message {
+      background: rgba(13, 110, 253, 0.35);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      margin-top: 15px;
+      max-width: 100%;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--blue-highlight);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+      font-size: 0.95rem;
+      color: var(--text-color);
+      line-height: 1.6;
+      text-align: right;
+    }
+    
+    .intro-message::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(30, 144, 255, 0.4), transparent);
+      transform: translateX(-100%);
+      transition: 0.6s;
+    }
+    
+    .intro-message:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .x-thanks {
+      color: var(--blue-highlight);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 10px;
+      display: block;
+    }
+    
+    /* حوار بين إكس وسعد */
+    .dialogue-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+      background: rgba(13, 110, 253, 0.25);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      border: 1px solid var(--blue-medium);
+    }
+    
+    .x-dialogue {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(30, 144, 255, 0.3);
+      padding: 10px;
+      border-radius: 10px;
+      border-right: 4px solid var(--blue-highlight);
+    }
+    
+    .saad-dialogue {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 10px;
+      border-radius: 10px;
+      border-right: 4px solid #fff;
+      align-self: flex-end;
+    }
+    
+    .dialogue-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--blue-highlight);
+    }
+    
+    .dialogue-text {
+      flex-grow: 1;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      text-align: right;
+    }
+    
+    .dialogue-name {
+      font-weight: bold;
+      color: var(--blue-highlight);
+      margin-bottom: 5px;
+    }
+    
+    /* أقسام البرزنتيشن */
+    .presentation-section {
+      margin-bottom: 50px;
+      background: var(--section-bg);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      border: 2px solid var(--blue-highlight);
+      box-shadow: 0 8px 20px rgba(30, 144, 255, 0.3);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--blue-highlight);
+      margin-bottom: 20px;
+      text-align: center;
+      position: relative;
+      display: block;
+      width: 100%;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      background: var(--gradient-light-blue);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--gradient-blue);
+      border-radius: 2px;
+    }
+    
+    /* مقدمة إكس لكل قسم */
+    .x-intro {
+      background: rgba(13, 110, 253, 0.25);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      margin-bottom: 20px;
+      border-right: 4px solid var(--blue-highlight);
+      font-style: italic;
+      position: relative;
+      overflow: hidden;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      text-align: right;
+    }
+    
+    .x-intro::before {
+      content: '"';
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      font-size: 2rem;
+      color: rgba(74, 168, 255, 0.3);
+    }
+    
+    /* بطاقات الفرق - بطاقة واحدة لكل سطر */
+    .cards-grid-single {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .presentation-card-single {
+      background: rgba(13, 110, 253, 0.2);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      border: 1px solid var(--blue-highlight);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+      color: var(--text-color);
+      width: 100%;
+      box-sizing: border-box;
+      text-align: right;
+    }
+    
+    .presentation-card-single::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(30, 144, 255, 0.3), transparent);
+      transform: translateX(-100%);
+      transition: 0.6s;
+    }
+    
+    .presentation-card-single:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(30, 144, 255, 0.4);
+      background: rgba(13, 110, 253, 0.3);
+    }
+    
+    .presentation-card-single:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .card-icon {
+      font-size: 1.8rem;
+      margin-left: 10px;
+      transition: all 0.3s;
+      color: var(--blue-medium);
+      flex-shrink: 0;
+      width: 40px;
+      text-align: center;
+    }
+    
+    .presentation-card-single:hover .card-icon {
+      transform: scale(1.1);
+      color: var(--blue-highlight);
+    }
+    
+    .card-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--blue-highlight);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    
+    .card-content {
+      flex-grow: 1;
+    }
+    
+    .card-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .card-list li {
+      margin-bottom: 8px;
+      padding-right: 20px;
+      position: relative;
+      line-height: 1.5;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+    
+    .card-list li::before {
+      content: '➤';
+      color: var(--blue-highlight);
+      font-weight: bold;
+      position: absolute;
+      right: 0;
+    }
+    
+    /* المزيج التسويقي - الـ 7P's - بطاقة واحدة لكل سطر */
+    .marketing-mix-single {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .mix-card-single {
+      background: rgba(13, 110, 253, 0.2);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      border: 1px solid var(--blue-medium);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+      box-sizing: border-box;
+      text-align: right;
+    }
+    
+    .mix-card-single:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(30, 144, 255, 0.4);
+      background: rgba(13, 110, 253, 0.3);
+    }
+    
+    .mix-number {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gradient-blue);
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    
+    .mix-icon {
+      font-size: 2rem;
+      margin-left: 10px;
+      color: var(--blue-highlight);
+      flex-shrink: 0;
+      width: 50px;
+      text-align: center;
+    }
+    
+    .mix-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--blue-highlight);
+    }
+    
+    .mix-content {
+      flex-grow: 1;
+    }
+    
+    .mix-description {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+    
+    /* استراتيجيات التسويق - بطاقة واحدة لكل سطر */
+    .strategy-grid-single {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .strategy-card-single {
+      background: rgba(13, 110, 253, 0.2);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      border: 1px solid var(--blue-medium);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+      box-sizing: border-box;
+      width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+      text-align: right;
+    }
+    
+    .strategy-card-single:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(30, 144, 255, 0.4);
+      background: rgba(13, 110, 253, 0.3);
+    }
+    
+    .strategy-icon {
+      font-size: 2rem;
+      margin-left: 10px;
+      color: var(--blue-highlight);
+      flex-shrink: 0;
+      width: 50px;
+      text-align: center;
+    }
+    
+    .strategy-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--blue-highlight);
+    }
+    
+    .strategy-content {
+      flex-grow: 1;
+      max-width: calc(100% - 60px);
+    }
+    
+    /* عروض المبيعات الترويجية - 2 بطاقة في كل صف على الكمبيوتر */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .offer-card {
+      background: rgba(13, 110, 253, 0.2);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      border: 1px solid var(--blue-medium);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      text-align: right;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .offer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(30, 144, 255, 0.4);
+      background: rgba(13, 110, 253, 0.3);
+    }
+    
+    .offer-number {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gradient-blue);
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    
+    .offer-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--blue-highlight);
+      text-align: center;
+    }
+    
+    .offer-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--blue-highlight);
+      text-align: center;
+    }
+    
+    /* التحليلات والإحصائيات */
+    .analytics-section {
+      background: rgba(13, 110, 253, 0.25);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      margin-top: 20px;
+      border: 2px solid var(--blue-highlight);
+    }
+    
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+      counter-reset: analytics-counter;
+    }
+    
+    .analytics-card {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: var(--border-radius);
+      padding: 15px;
+      text-align: center;
+      border: 1px solid var(--blue-medium);
+      transition: all 0.3s;
+      position: relative;
+      counter-increment: analytics-counter;
+    }
+    
+    .analytics-card::before {
+      content: counter(analytics-counter);
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: var(--gradient-blue);
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+    
+    .analytics-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(30, 144, 255, 0.4);
+    }
+    
+    .analytics-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--blue-highlight);
+      margin-bottom: 5px;
+    }
+    
+    .analytics-label {
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    
+    /* قسم ختامي - معلومات المشروع والطالب */
+    .final-section {
+      margin-top: 40px;
+      background: rgba(13, 110, 253, 0.25);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      border: 2px solid var(--blue-highlight);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .final-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: nowrap;
+    }
+    
+    .final-image {
+      width: 140px;
+      height: 140px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 3px solid var(--blue-highlight);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s;
+    }
+    
+    .final-image:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px var(--blue-highlight);
+    }
+    
+    .final-center {
+      flex-grow: 1;
+      text-align: center;
+      min-width: 200px;
+      padding: 0 20px;
+    }
+    
+    .final-name {
+      font-size: 1.5rem;
+      color: var(--blue-highlight);
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      background: var(--gradient-blue);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .final-details {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+    
+    .supervisor-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--blue-medium);
+    }
+    
+    .supervisor-title {
+      font-size: 1.3rem;
+      color: var(--blue-highlight);
+      margin-bottom: 10px;
+    }
+    
+    .supervisor-details {
+      font-size: 1rem;
+      color: #fff;
+      line-height: 1.4;
+    }
+    
+    /* تخطيط الموبايل للقسم الختامي */
+    .mobile-final-layout {
+      display: none;
+    }
+    
+    /* تأثيرات الحركة */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes xFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes xFloatHover {
+      0%, 100% {
+        transform: translateY(0) scale(1.1);
+      }
+      50% {
+        transform: translateY(-8px) scale(1.1);
+      }
+    }
+    
+    /* =========================================== */
+    /* تحسينات للهواتف المحمولة */
+    /* =========================================== */
+    @media (max-width: 768px) {
+      body {
+        font-size: 13px;
+      }
+      
+      /* إخفاء النافبار في الموبايل */
+      .nav-bar {
+        display: none;
+      }
+      
+      .presentation-page {
+        padding: 15px 4% 30px;
+      }
+      
+      .presentation-title {
+        font-size: 1.5rem;
+        text-align: center;
+      }
+      
+      .presentation-subtitle {
+        font-size: 0.9rem;
+        text-align: center;
+      }
+      
+      .section-title {
+        font-size: 1.3rem;
+        text-align: center;
+      }
+      
+      .intro-logo {
+        height: 200px;
+        width: 200px;
+      }
+      
+      /* محاذاة النصوص في الموبايل للمنتصف */
+      .intro-message,
+      .dialogue-text,
+      .x-intro,
+      .presentation-card-single,
+      .mix-card-single,
+      .strategy-card-single,
+      .offer-card,
+      .card-list li,
+      .mix-description {
+        text-align: center;
+      }
+      
+      .presentation-card-single,
+      .mix-card-single,
+      .strategy-card-single {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px;
+        align-items: center;
+      }
+      
+      .card-icon,
+      .mix-icon,
+      .strategy-icon {
+        margin-left: 0;
+        margin-bottom: 10px;
+        align-self: center;
+      }
+      
+      /* تكبير صورة إكس في الموبايل */
+      .x-character {
+        bottom: 10px;
+        right: 10px;
+      }
+      
+      .x-character img {
+        width: 70px;
+      }
+      
+      .x-tooltip {
+        width: 180px;
+        font-size: 0.75em;
+        padding: 8px;
+        right: 0;
+      }
+      
+      /* تعديل تخطيط عروض المبيعات لصف واحد في الموبايل */
+      .offers-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      
+      .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      
+      .analytics-card {
+        padding: 10px;
+      }
+      
+      .analytics-value {
+        font-size: 1.3rem;
+      }
+      
+      .analytics-label {
+        font-size: 0.8rem;
+      }
+      
+      /* تعديل التخطيط الختامي للصور في الموبايل */
+      .final-content {
+        display: none;
+      }
+      
+      .mobile-final-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      
+      .mobile-images-row {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      
+      .mobile-images-row .final-image {
+        width: 150px;
+        height: 150px;
+      }
+      
+      .final-name {
+        font-size: 1.3rem;
+      }
+      
+      .final-details,
+      .supervisor-details {
+        font-size: 0.9rem;
+      }
+      
+      .dialogue-container {
+        padding: 10px;
+      }
+      
+      .dialogue-avatar {
+        width: 40px;
+        height: 40px;
+      }
+      
+      .dialogue-text {
+        font-size: 0.85rem;
+      }
+      
+      /* تكبير الأيقونات في الموبايل */
+      .card-icon,
+      .mix-icon,
+      .strategy-icon,
+      .offer-icon {
+        font-size: 1.8rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      body {
+        font-size: 12px;
+      }
+      
+      .presentation-page {
+        padding: 10px 3% 20px;
+      }
+      
+      .presentation-title {
+        font-size: 1.3rem;
+      }
+      
+      .x-character {
+        width: 60px;
+        bottom: 8px;
+        right: 8px;
+      }
+      
+      .x-character img {
+        width: 60px;
+      }
+      
+      .x-tooltip {
+        width: 150px;
+        font-size: 0.7em;
+      }
+      
+      .intro-logo {
+        height: 350px;
+        width: 350px;
+      }
+      
+      .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .analytics-card {
+        padding: 8px;
+      }
+      
+      .analytics-value {
+        font-size: 1.2rem;
+      }
+      
+      .analytics-label {
+        font-size: 0.75rem;
+      }
+      
+      .mobile-images-row .final-image {
+        width: 150px;
+        height: 150px;
+      }
+      
+      .final-name {
+        font-size: 1.2rem;
+      }
+      
+      .card-title, .mix-title, .strategy-title, .offer-title {
+        font-size: 1.1rem;
+      }
+      
+      .card-list li, .mix-description {
+        font-size: 0.85rem;
+      }
+      
+      /* تكبير صور سعد وإكس في الموبايل */
+      .dialogue-avatar {
+        width: 80px;
+        height: 80px;
+      }
+    }
+    
+    @media (max-width: 400px) {
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .mobile-images-row .final-image {
+        width: 150px;
+        height: 150px;
+      }
+      
+      .presentation-title {
+        font-size: 1.2rem;
+      }
+      
+      .section-title {
+        font-size: 1.1rem;
+      }
+      
+      .mobile-images-row {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    
+    /* =========================================== */
+    /* تحسينات لأجهزة الكمبيوتر */
+    /* =========================================== */
+    @media (min-width: 769px) {
+      /* محاذاة النصوص على اليمين في الكمبيوتر */
+      .intro-message,
+      .dialogue-text,
+      .x-intro,
+      .presentation-card-single,
+      .mix-card-single,
+      .strategy-card-single,
+      .offer-card,
+      .card-list li,
+      .mix-description {
+        text-align: right;
+      }
+      
+      /* إخفاء تخطيط الموبايل في الكمبيوتر */
+      .mobile-final-layout {
+        display: none;
+      }
+      
+      /* إظهار تخطيط الكمبيوتر */
+      .final-content {
+        display: flex;
+      }
+    }
+    
+    @media (min-width: 992px) {
+      .presentation-page {
+        max-width: 1200px;
+      }
+      
+      .final-image {
+        width: 160px;
+        height: 160px;
+      }
+    }
+    
+    /* تأثيرات WOW مخصصة */
+    .wow {
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+<div class="cloud-particles" id="cloud-particles"></div>
+
+<!-- شخصية إكس التفاعلية -->
+<div class="x-character" id="x-character">
+  <div class="x-tooltip" id="x-tooltip">
+    أهلاً! أنا إكس، المساعد الشخصي لرحلة دراسة المزيج التسويقي لكبسولة الذكريات. سأرشدك أنا وسعد خلال استراتيجيات التسويق المتكاملة لهذا المنتج الفريد!
+  </div>
+  <img src="./assets/home/x.png" alt="إكس المساعد الشخصي" id="x-image">
+</div>
+
+<!-- شريط التنقل -->
+<div class="nav-bar">
+  <!-- الهاشتاج الوحيد -->
+  <div class="hashtag-section">
+    <div class="hashtag">#كبسولة_الذكريات-السحرية</div>
+  </div>
+  
+  <!-- اللوجوهات -->
+  <div class="logo-section">
+    <img src="./assets/home/1.png" alt="شعار كلية تكنولوجيا الإدارة ونظم المعلومات">
+    <img src="./assets/home/2.png" alt="شعار الجامعة">
+  </div>
+</div>
+
+<!-- محتوى صفحة البرزنتيشن -->
+<div class="presentation-page">
+  <!-- المقدمة -->
+  <div class="intro-section wow animate__animated animate__fadeIn" data-wow-delay="0.1s" data-x-message="مرحباً بك في برزنتيشن كبسولة الذكريات! منتج فريد بيجمع بين الخدمة الرقمية والتجربة الملموسة في نفس الوقت">
+    <div class="intro-logos">
+      <img src="./assets/home/x2.png" alt="كبسولة الذكريات" class="intro-logo wow animate__animated animate__zoomIn" data-wow-delay="0.3s">
+    </div>
+    
+    <h1 class="presentation-title wow animate__animated animate__fadeIn" data-wow-delay="0.2s">كبسولة الذكريات</h1>
+    <p class="presentation-subtitle wow animate__animated animate__fadeIn" data-wow-delay="0.3s">منتج الذكريات الرقمية التفاعلية - حيث تلتقي التكنولوجيا بالعواطف في تجربة فريدة</p>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.4s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "يا سلام! والله فكرة كبسولة الذكريات دي جامدة قوي! تخيل تعمل هدية لحبيبك تفتح بعد 5 سنين!"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "بالظبط يا إكس! الفكرة دي هتخلينا نحفظ لحظاتنا الحلوة ونستني وقت معين نفتحها فيه. زي آلة زمن مصغرة!"
+        </div>
+      </div>
+      
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "وبيكون فيها صور وفيديوهات وتسجيلات صوتية؟ ياما في ناس هتستخدمها لخطوبات وعرايس وأعياد ميلاد!"
+        </div>
+      </div>
+    </div>
+    
+    <div class="intro-message wow animate__animated animate__fadeIn" data-wow-delay="0.5s">
+      <p>كبسولة الذكريات هي منتج مبتكر بيجمع بين الخدمة الرقمية والتجربة الملموسة. يتيح للمستخدمين وده عن طريق إنشاء كبسولة رقمية آمنة تحتوي على صورهم، فيديوهاتهم، وتسجيلاتهم الصوتية، مع إمكانية تحديد وقت فتحها في المستقبل. يمكن إرسال الكبسولة كهدية رقمية أو تحويلها إلى كبسولة مادية تصل للعنوان المحدد في التوقيت المناسب.</p>
+      <p>هذا المنتج الفريد يلبي احتياجات عاطفية وتسويقية معاً، حيث يمكن استخدامه كتذكار عائلي، هدية رومانسية، أو حتى كأداة تسويقية للعلامات التجارية التي تريد تقديم تجارب لا تنسى لعملائها.</p>
+      <span class="x-thanks">إكس - المساعد الشخصي لدراسة المزيج التسويقي</span>
+    </div>
+  </div>
+  
+  <!-- المزيج التسويقي (7P's) -->
+  <div class="presentation-section wow animate__animated animate__fadeIn" data-wow-delay="0.2s" data-x-message="المزيج التسويقي السباعي (7P's) هو أساس نجاح أي منتج في السوق دلوقتي ">
+    <h2 class="section-title wow animate__animated animate__zoomIn" data-wow-delay="0.1s">المزيج التسويقي السباعي (7P's) لكبسولة الذكريات</h2>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "طيب يا سعد، خلينا نبدأ بالمزيج التسويقي السباعي. أول حاجة: المنتج! إيه هو شكل كبسولة الذكريات؟"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "هتكون كبسولة رقمية ومادية في نفس الوقت. الرقمية هتكون تطبيق وتخزين سحابي، والمادية هتكون هدية ملموسة تفضل معاك لحد ما موعد الفتح!"
+        </div>
+      </div>
+    </div>
+    
+    <div class="marketing-mix-single">
+      <!-- المنتج (Product) -->
+      <div class="mix-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.1s">
+        <div class="mix-number">1</div>
+        <div class="mix-icon">
+          <i class="fas fa-box-open"></i>
+        </div>
+        <div class="mix-content">
+          <h3 class="mix-title">المنتج (Product)</h3>
+          <p class="mix-description">كبسولة رقمية/مادية تحفظ الذكريات وتفتح في الوقت المحدد. بتوفر خصوصية وأمان عاليين مع سهولة استخدام.</p>
+          <ul class="card-list">
+            <li>تخزين آمن للصور والفيديوهات</li>
+            <li>قفل زمني دقيق للفتح في المستقبل</li>
+            <li>واجهة مستخدم عربية سهلة</li>
+            <li>إمكانية تحويل الرقمية إلى مادية</li>
+            <li>تصميمات تناسب كل المناسبات</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- السعر (Price) -->
+      <div class="mix-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+        <div class="mix-number">2</div>
+        <div class="mix-icon">
+          <i class="fas fa-tag"></i>
+        </div>
+        <div class="mix-content">
+          <h3 class="mix-title">السعر (Price)</h3>
+          <p class="mix-description">تسعير متدرج يناسب كل الفئات: نسخة مجانية، نسخة متميزة، وكبسولات مادية بأسعار مناسبة.</p>
+          <ul class="card-list">
+            <li>إصدار مجاني بمساحة 500 ميجابايت</li>
+            <li>إصدار متميز بمساحة 50 جيجابايت</li>
+            <li>إصدار شركات بمساحة غير محدودة</li>
+            <li>اشتراكات سنوية بخصم 20%</li>
+            <li>عروض للمجموعات والعائلات</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- المكان (Place) -->
+      <div class="mix-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.3s">
+        <div class="mix-number">3</div>
+        <div class="mix-icon">
+          <i class="fas fa-store"></i>
+        </div>
+        <div class="mix-content">
+          <h3 class="mix-title">المكان (Place)</h3>
+          <p class="mix-description">منصة رقمية، تطبيق موبايل، وشراكات مع محلات هدايا وفنادق.</p>
+          <ul class="card-list">
+            <li>موقع إلكتروني متكامل</li>
+            <li>تطبيقات للهواتف الذكية</li>
+            <li>شراكات مع محلات الهدايا</li>
+            <li>تواجد في مراكز التسوق</li>
+            <li>تعاون مع وكالات السفر</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- الترويج (Promotion) -->
+      <div class="mix-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.4s">
+        <div class="mix-number">4</div>
+        <div class="mix-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="mix-content">
+          <h3 class="mix-title">الترويج (Promotion)</h3>
+          <p class="mix-description">استراتيجية تسويق متكاملة تشمل السوشيال ميديا، التسويق بالمحتوى، وإعلانات مستهدفة.</p>
+          <ul class="card-list">
+            <li>حملات على وسائل التواصل</li>
+            <li>تسويق بالمحتوى عبر المدونات</li>
+            <li>إعلانات مستهدفة على جوجل</li>
+            <li>برامج ولاء وعروض ترويجية</li>
+            <li>مشاركة في المعارض والفعاليات</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- الأشخاص (People) -->
+      <div class="mix-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.5s">
+        <div class="mix-number">5</div>
+        <div class="mix-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="mix-content">
+          <h3 class="mix-title">الأشخاص (People)</h3>
+          <p class="mix-description">فريق دعم فني، مصممين، ومستشارين علاقات عاطفية.</p>
+          <ul class="card-list">
+            <li>دعم فني على مدار الساعة</li>
+            <li>مستشارون للعلاقات العائلية</li>
+            <li>مصممون محترفون</li>
+            <li>فريق مبيعات مدرب</li>
+            <li>خبراء أمن معلومات</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- العمليات (Process) -->
+      <div class="mix-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.6s">
+        <div class="mix-number">6</div>
+        <div class="mix-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <div class="mix-content">
+          <h3 class="mix-title">العمليات (Process)</h3>
+          <p class="mix-description">عملية مبسطة من 5 خطوات فقط: رفع المحتوى، التصميم، تحديد الوقت، الدفع، التسليم.</p>
+          <ul class="card-list">
+            <li>عملية مبسطة من 5 خطوات</li>
+            <li>تتبع لحظي لحالة الكبسولة</li>
+            <li>إشعارات قبل فتح الكبسولة</li>
+            <li>تأكيد فوري للطلب والدفع</li>
+            <li>توصيل سريع للكبسولات المادية</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- الدليل المادي (Physical Evidence) -->
+      <div class="mix-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.7s">
+        <div class="mix-number">7</div>
+        <div class="mix-icon">
+          <i class="fas fa-gift"></i>
+        </div>
+        <div class="mix-content">
+          <h3 class="mix-title">الدليل المادي (Physical Evidence)</h3>
+          <p class="mix-description">تصميم فاخر للكبسولة المادية، شهادة مصاحبة، وتغليف مميز.</p>
+          <ul class="card-list">
+            <li>تصميمات فاخرة من مواد عالية</li>
+            <li>شهادة أصلية مع كل كبسولة</li>
+            <li>تغليف مميز يعكس القيمة</li>
+            <li>تجربة فريدة عند فتح الكبسولة</li>
+            <li>إرشادات واضحة للاستخدام</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- استراتيجيات الإعلان -->
+  <div class="presentation-section wow animate__animated animate__fadeIn" data-wow-delay="0.3s" data-x-message="استراتيجيات الإعلان الفعالة هي مفتاح وصول المنتج للجمهور المستهدف">
+    <h2 class="section-title wow animate__animated animate__zoomIn" data-wow-delay="0.1s">استراتيجيات الإعلان لكبسولة الذكريات</h2>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "طيب دلوقتي خلينا نتكلم عن الإعلان! ازاي هنوصل لكبسولة الذكريات لأكبر عدد من الناس؟"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "هنبدأ بالسوشيال ميديا طبعاً! فيسبوك وإنستجرام وتيك توك، وهنستخدم مؤثرين وهاشتاقات تخلينا نوصل لكل الفئات!"
+        </div>
+      </div>
+    </div>
+    
+    <div class="strategy-grid-single">
+      <!-- التسويق عبر وسائل التواصل الاجتماعي -->
+      <div class="strategy-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.1s">
+        <div class="strategy-icon">
+          <i class="fas fa-hashtag"></i>
+        </div>
+        <div class="strategy-content">
+          <h3 class="strategy-title">التسويق عبر وسائل التواصل الاجتماعي</h3>
+          <ul class="card-list">
+            <li>حملات إعلانية مستهدفة على فيسبوك وإنستجرام</li>
+            <li>هاشتاقات #كبسولة_الذكريات #ذكريات_للعمر</li>
+            <li>محتوى فيديو يعرض قصص نجاح حقيقية</li>
+            <li>مسابقات وجوائز لأفضل كبسولة ذكريات</li>
+            <li>مجموعات خاصة على فيسبوك للعملاء</li>
+            <li>حملات على تيك توك للشباب</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- التسويق بالمحتوى -->
+      <div class="strategy-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+        <div class="strategy-icon">
+          <i class="fas fa-blog"></i>
+        </div>
+        <div class="strategy-content">
+          <h3 class="strategy-title">التسويق بالمحتوى</h3>
+          <ul class="card-list">
+            <li>مدونة نصائح لإنشاء ذكريات مؤثرة</li>
+            <li>قصص نجاح حقيقية لعملاء</li>
+            <li>مقارنات بين أنواع الذكريات الرقمية</li>
+            <li>دليل حفظ الذكريات العائلية</li>
+            <li>بودكاست عن أهمية الذكريات</li>
+            <li>كتاب إلكتروني مجاني</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- التسويق عبر المؤثرين -->
+      <div class="strategy-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.3s">
+        <div class="strategy-icon">
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="strategy-content">
+          <h3 class="strategy-title">التسويق عبر المؤثرين</h3>
+          <ul class="card-list">
+            <li>تعاون مع مؤثرين في العلاقات والعائلة</li>
+            <li>مراجعات من خبراء علم النفس</li>
+            <li>عروض حصرية لمتابعي المؤثرين</li>
+            <li>مشاركة تجارب شخصيات مشهورة</li>
+            <li>برنامج شراكة دائم مع المؤثرين</li>
+            <li>فعاليات مباشرة مع المؤثرين</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- استراتيجيات إضافية -->
+      <div class="strategy-card-single wow animate__animated animate__fadeIn" data-wow-delay="0.4s">
+        <div class="strategy-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="strategy-content">
+          <h3 class="strategy-title">استراتيجيات تسويق رقمية متقدمة</h3>
+          <ul class="card-list">
+            <li>تحسين محركات البحث SEO</li>
+            <li>تسويق عبر البريد الإلكتروني</li>
+            <li>إعلانات مدفوعة على Google</li>
+            <li>تسويق عبر الرسائل النصية</li>
+            <li>برامج التسويق بالعمولة</li>
+            <li>استخدام الذكاء الاصطناعي</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- البيع الشخصي -->
+  <div class="presentation-section wow animate__animated animate__fadeIn" data-wow-delay="0.4s" data-x-message="البيع الشخصي يخلق علاقة مباشرة وقوية مع العملاء المحتملين">
+    <h2 class="section-title wow animate__animated animate__zoomIn" data-wow-delay="0.1s">استراتيجيات البيع الشخصي</h2>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "البيع الشخصي مهم قوي لمنتج عاطفي زي كبسولة الذكريات! لازم نعرف نتواصل مع الناس بطريقة مؤثرة!"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "صح يا إكس! هنعمل فريق مبيعات متخصص هيقدر يشرح للناس القيمة العاطفية للمنتج، ويساعدهم يختاروا التصميم المناسب!"
+        </div>
+      </div>
+    </div>
+    
+    <div class="cards-grid-single">
+      <div class="presentation-card-single wow animate__animated animate__zoomIn" data-wow-delay="0.1s">
+        <div class="card-icon">
+          <i class="fas fa-handshake"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">فريق البيع الشخصي المتخصص</h3>
+          <ul class="card-list">
+            <li>تدريب فريق المبيعات على القيمة العاطفية</li>
+            <li>قصص نجاح مؤثرة للاستشهاد بها</li>
+            <li>مهارات الاستماع الفعال والتعاطف</li>
+            <li>عروض تقديمية تفاعلية وجذابة</li>
+            <li>تدريب مستمر على التفاوض والإقناع</li>
+            <li>تقييم أداء دوري للفريق</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="presentation-card-single wow animate__animated animate__zoomIn" data-wow-delay="0.3s">
+        <div class="card-icon">
+          <i class="fas fa-bullseye"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">استراتيجيات استهداف متقدمة</h3>
+          <ul class="card-list">
+            <li>عروض للشركات كهدايا للموظفين</li>
+            <li>كبسولات متميزة للعلامات التجارية</li>
+            <li>شراكات مع وكالات الزفاف</li>
+            <li>عروض جماعية للعائلات</li>
+            <li>استهداف اليوبيلات والتقاعد</li>
+            <li>برامج للمستشفيات للمواليد الجدد</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- العلاقات العامة -->
+  <div class="presentation-section wow animate__animated animate__fadeIn" data-wow-delay="0.5s" data-x-message="العلاقات العامة تبني صورة إيجابية وثقة في العلامة التجارية">
+    <h2 class="section-title wow animate__animated animate__zoomIn" data-wow-delay="0.1s">استراتيجيات العلاقات العامة</h2>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "العلاقات العامة هتخلينا نكون موجودين في الإعلام ونتواصل مع الناس بطريقة رسمية أكثر صح!"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "أهو بالظبط كده! هنكون في التلفزيون والراديو والمجلات، وهنعمل فعاليات مجتمعية تخلينا قريبين من الناس!"
+        </div>
+      </div>
+    </div>
+    
+    <div class="cards-grid-single">
+      <div class="presentation-card-single wow animate__animated animate__zoomIn" data-wow-delay="0.1s">
+        <div class="card-icon">
+          <i class="fas fa-newspaper"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">أنشطة العلاقات العامة والإعلام</h3>
+          <ul class="card-list">
+            <li>بيانات صحفية عن حفظ الذكريات</li>
+            <li>مقابلات تلفزيونية وإذاعية</li>
+            <li>مقالات في مجالات العلاقات</li>
+            <li>فعاليات إطلاق بحضور إعلاميين</li>
+            <li>مؤتمرات صحفية دورية</li>
+            <li>مشاركة في برامج وثائقية</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="presentation-card-single wow animate__animated animate__zoomIn" data-wow-delay="0.3s">
+        <div class="card-icon">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">الفعاليات والمشاركات المجتمعية</h3>
+          <ul class="card-list">
+            <li>رعاية فعاليات الزفاف والعائلات</li>
+            <li>ورش عمل عن حفظ الذكريات</li>
+            <li>مشاركة في معارض الهدايا</li>
+            <li>تعاون مع الجمعيات الخيرية</li>
+            <li>مبادرات مجتمعية لحفظ التراث</li>
+            <li>شراكات مع المؤسسات التعليمية</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- عروض المبيعات - 2 بطاقة في كل صف على الكمبيوتر -->
+  <div class="presentation-section wow animate__animated animate__fadeIn" data-wow-delay="0.6s" data-x-message="عروض المبيعات الجذابة تحفز الشراء الفوري وتزيد من حجم المبيعات">
+    <h2 class="section-title wow animate__animated animate__zoomIn" data-wow-delay="0.1s">عروض المبيعات الترويجية (8 عروض)</h2>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "عاوزين عروض تخلي الناس ما تفكرش كتير وتشتري على طول! إيه اللي عندك يا سعد؟"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "عندي 8 عروض جامدة! خصومات في المناسبات، عروض مجمعة، برامج ولاء، وعروض خاصة للخطوبة والزواج!"
+        </div>
+      </div>
+    </div>
+    
+    <div class="offers-grid">
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.1s">
+        <div class="offer-number">1</div>
+        <div class="offer-icon">
+          <i class="fas fa-percentage"></i>
+        </div>
+        <h3 class="offer-title">عروض موسمية</h3>
+        <ul class="card-list">
+          <li>خصم 30% في يوم الأم والأب</li>
+          <li>عرض خاص في شهر الحب</li>
+          <li>عروض السنة الجديدة والأعياد</li>
+          <li>خصومات على الكبسولات المادية</li>
+        </ul>
+      </div>
+      
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.2s">
+        <div class="offer-number">2</div>
+        <div class="offer-icon">
+          <i class="fas fa-gifts"></i>
+        </div>
+        <h3 class="offer-title">عروض مجمعة</h3>
+        <ul class="card-list">
+          <li>شراء كبسولتين بثمن واحد ونصف</li>
+          <li>خصم على المادية مع الرقمية</li>
+          <li>عروض للعائلات (3 كبسولات)</li>
+          <li>هدية مجانية مع كل كبسولة</li>
+        </ul>
+      </div>
+      
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.3s">
+        <div class="offer-number">3</div>
+        <div class="offer-icon">
+          <i class="fas fa-user-friends"></i>
+        </div>
+        <h3 class="offer-title">برامج الولاء والإحالة</h3>
+        <ul class="card-list">
+          <li>خصم 20% للإحالة الناجحة</li>
+          <li>نقاط ولاء لكل عملية شراء</li>
+          <li>مكافآت للعملاء الدائمين</li>
+          <li>عضويات متميزة بامتيازات</li>
+        </ul>
+      </div>
+      
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.4s">
+        <div class="offer-number">4</div>
+        <div class="offer-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3 class="offer-title">عروض التخرج واليوبيل</h3>
+        <ul class="card-list">
+          <li>خصم 25% لطلاب الجامعات</li>
+          <li>عرض خاص لخريجي الثانوية</li>
+          <li>كبسولات يوبيل ذهبية</li>
+          <li>عروض للتقاعد والتكريم</li>
+        </ul>
+      </div>
+      
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.5s">
+        <div class="offer-number">5</div>
+        <div class="offer-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <h3 class="offer-title">عروض الخطوبة والزواج</h3>
+        <ul class="card-list">
+          <li>كبسولة خطوبة مجانية مع زفاف</li>
+          <li>عرض خاص لحفلات الزفاف</li>
+          <li>هدايا عرائس مميزة</li>
+          <li>عروض لليلة الحناء</li>
+        </ul>
+      </div>
+      
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.6s">
+        <div class="offer-number">6</div>
+        <div class="offer-icon">
+          <i class="fas fa-baby"></i>
+        </div>
+        <h3 class="offer-title">عروض المواليد والأطفال</h3>
+        <ul class="card-list">
+          <li>كبسولة المولود الجديد</li>
+          <li>عروض أعياد الميلاد للأطفال</li>
+          <li>تخفيضات على كبسولات النمو</li>
+          <li>عروض خاصة للعائلات الجديدة</li>
+        </ul>
+      </div>
+      
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.7s">
+        <div class="offer-number">7</div>
+        <div class="offer-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <h3 class="offer-title">عروض الشركات</h3>
+        <ul class="card-list">
+          <li>خصم 40% للطلبات الكبيرة</li>
+          <li>كبسولات مخصصة للعلامة</li>
+          <li>عروض للموظفين في المناسبات</li>
+          <li>برامج للعملاء الدائمين</li>
+        </ul>
+      </div>
+      
+      <div class="offer-card wow animate__animated animate__zoomIn" data-wow-delay="0.8s">
+        <div class="offer-number">8</div>
+        <div class="offer-icon">
+          <i class="fas fa-calendar-day"></i>
+        </div>
+        <h3 class="offer-title">عروض المناسبات الخاصة</h3>
+        <ul class="card-list">
+          <li>كبسولات الشكر والتقدير</li>
+          <li>عروض الذكريات السنوية</li>
+          <li>تخفيضات على كبسولات السفر</li>
+          <li>عروض الرحلات والعطلات</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- التحليلات والإحصائيات -->
+  <div class="analytics-section wow animate__animated animate__fadeIn" data-wow-delay="0.7s">
+    <h2 class="section-title wow animate__animated animate__zoomIn" data-wow-delay="0.1s">تحليلات وأداء المنتج المتوقع</h2>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "دلوقتي خلينا نشوف إحصائيات وأرقام بقا ! إيه الأداء المتوقع لكبسولة الذكريات في السوق؟"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "التوقعات حلوة قوي يا إكس! معدل رضا متوقع 85%، ونمو مبيعات 40% سنوياً، وتقييم المنتج 4.8 من 5!"
+        </div>
+      </div>
+    </div>
+    
+    <div class="analytics-grid">
+      <div class="analytics-card wow animate__animated animate__zoomIn" data-wow-delay="0.1s">
+        <div class="analytics-value">85%</div>
+        <div class="analytics-label">معدل الرضا المتوقع</div>
+      </div>
+      
+      <div class="analytics-card wow animate__animated animate__zoomIn" data-wow-delay="0.2s">
+        <div class="analytics-value">40%</div>
+        <div class="analytics-label">نمو مبيعات سنوياً</div>
+      </div>
+      
+      <div class="analytics-card wow animate__animated animate__zoomIn" data-wow-delay="0.3s">
+        <div class="analytics-value">60%</div>
+        <div class="analytics-label">عملاء متكررون</div>
+      </div>
+      
+      <div class="analytics-card wow animate__animated animate__zoomIn" data-wow-delay="0.4s">
+        <div class="analytics-value">25%</div>
+        <div class="analytics-label">تحويل الزوار لعملاء</div>
+      </div>
+      
+      <div class="analytics-card wow animate__animated animate__zoomIn" data-wow-delay="0.5s">
+        <div class="analytics-value">1.2M</div>
+        <div class="analytics-label">مشاهدات للحملات</div>
+      </div>
+      
+      <div class="analytics-card wow animate__animated animate__zoomIn" data-wow-delay="0.6s">
+        <div class="analytics-value">4.8/5</div>
+        <div class="analytics-label">تقييم المنتج</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- قسم ختامي - معلومات المشروع والطالب -->
+  <div class="final-section wow animate__animated animate__fadeIn" data-wow-delay="0.8s">
+    <h2 class="section-title wow animate__animated animate__zoomIn" data-wow-delay="0.1s">معلومات البرزنتيشن وسعد </h2>
+    
+    <div class="dialogue-container wow animate__animated animate__fadeIn" data-wow-delay="0.2s">
+      <div class="x-dialogue">
+        <img src="./assets/home/x3.png" alt="إكس" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">إكس:</div>
+          "كل ده جزء من إيه يا سعد؟ إيه اللي خلانا نعمل كل الدراسة التسويقية دي؟"
+        </div>
+      </div>
+      
+      <div class="saad-dialogue">
+        <img src="./assets/home/SAAD.jpg" alt="سعد" class="dialogue-avatar">
+        <div class="dialogue-text">
+          <div class="dialogue-name">سعد:</div>
+          "مشروع "كبسولة الذكريات" هو دراسة متكاملة للمزيج التسويقي ويمثل مزيج من الخدمة والمنتج في وقت واحد، تم إعداده كجزء من متطلبات مادة الاتصالات التسويقية المتكاملة."
+        </div>
+      </div>
+    </div>
+    
+    <!-- تخطيط الكمبيوتر: صورة إكس على الشمال، صورة سعد على اليمين، والنص في المنتصف -->
+    <div class="final-content">
+      <div class="final-image-container wow animate__animated animate__fadeIn" data-wow-delay="0.3s">
+        <img src="./assets/home/x3.png" alt="شخصية إكس المساعدة" class="final-image">
+      </div>
+      
+      <div class="final-center wow animate__animated animate__zoomIn" data-wow-delay="0.4s">
+        <div class="final-name">سعد شكري المرجاوي</div>
+        <div class="final-details">كلية تكنولوجيا الإدارة ونظم المعلومات</div>
+        <div class="final-details">قسم نظم معلومات الأعمال (BIS)</div>
+        <div class="final-details">الفرقة الرابعة</div>
+      </div>
+      
+      <div class="final-image-container wow animate__animated animate__fadeIn" data-wow-delay="0.3s">
+        <img src="./assets/home/SAAD.jpg" alt="صورة الطالب سعد المرجاوي" class="final-image">
+      </div>
+    </div>
+    
+    <!-- تخطيط الموبايل: الصورتين جنب بعض وتحتهم الكلام -->
+    <div class="mobile-final-layout">
+      <div class="mobile-images-row">
+        <div class="final-image-container wow animate__animated animate__fadeIn" data-wow-delay="0.3s">
+          <img src="./assets/home/x3.png" alt="شخصية إكس المساعدة" class="final-image">
+        </div>
+        
+        <div class="final-image-container wow animate__animated animate__fadeIn" data-wow-delay="0.3s">
+          <img src="./assets/home/SAAD.jpg" alt="صورة الطالب سعد المرجاوي" class="final-image">
+        </div>
+      </div>
+      
+      <div class="final-center wow animate__animated animate__zoomIn" data-wow-delay="0.4s">
+        <div class="final-name">سعد شكري المرجاوي</div>
+        <div class="final-details">كلية تكنولوجيا الإدارة ونظم المعلومات</div>
+        <div class="final-details">قسم نظم معلومات الأعمال (BIS)</div>
+        <div class="final-details">الفرقة الرابعة</div>
+      </div>
+    </div>
+    
+    <div class="supervisor-section wow animate__animated animate__fadeIn" data-wow-delay="0.5s">
+      <h3 class="supervisor-title">تحت إشراف</h3>
+      <div class="supervisor-details">د. رضوي مهران</div>
+      <div class="supervisor-details">مشرف المادة: الاتصالات التسويقية المتكاملة</div>
+      <div class="supervisor-details">كلية تكنولوجيا الإدارة ونظم المعلومات</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // تهيئة الصفحة
+  document.addEventListener('DOMContentLoaded', function() {
+    // إنشاء تأثير السحابة الرقمية
+    createCloudParticles();
+    
+    // تهيئة شخصية إكس التفاعلية
+    setupXCharacter();
+    
+    // تفعيل تأثيرات الظهور عند التمرير
+    setupScrollAnimations();
+    
+    // إعداد تفاعل إكس مع عناصر الصفحة
+    setupXInteractions();
+    
+    // تهيئة مكتبة WOW
+    new WOW({
+      boxClass: 'wow',
+      animateClass: 'animate__animated',
+      offset: 100,
+      mobile: true,
+      live: true,
+      scrollContainer: null,
+      resetAnimation: true,
+    }).init();
+  });
+
+  // إنشاء تأثير السحابة الرقمية
+  function createCloudParticles() {
+    const cloudContainer = document.getElementById('cloud-particles');
+    const digitalIcons = ['💾', '📀', '🔗', '💿', '📁', '📂', '🗂️', '📊', '📈', '📉', '🔢', '💡', '🔌', '💻', '📱', '🖥️', '⌨️', '🖱️', '🖨️', '📠'];
+    
+    // إنشاء السحب الرقمية
+    for (let i = 0; i < 10; i++) {
+      const cloud = document.createElement('div');
+      cloud.classList.add('cloud');
+      
+      const sizeClass = ['cloud-small', 'cloud-medium', 'cloud-large'][Math.floor(Math.random() * 3)];
+      cloud.classList.add(sizeClass);
+      
+      const posX = Math.random() * (window.innerWidth + 200) - 100;
+      const posY = Math.random() * (window.innerHeight + 150) - 75;
+      const duration = Math.random() * 40 + 40;
+      const delay = Math.random() * 20;
+      
+      cloud.style.left = `${posX}px`;
+      cloud.style.top = `${posY}px`;
+      cloud.style.animationDuration = `${duration}s`;
+      cloud.style.animationDelay = `${delay}s`;
+      cloud.style.background = `rgba(135, 206, 235, ${Math.random() * 0.3 + 0.1})`;
+      
+      cloudContainer.appendChild(cloud);
+    }
+    
+    // إنشاء الرموز الرقمية العائمة
+    for (let i = 0; i < digitalIcons.length; i++) {
+      const icon = document.createElement('div');
+      icon.classList.add('digital-particle');
+      
+      const posX = Math.random() * window.innerWidth;
+      const delay = Math.random() * 15;
+      const duration = Math.random() * 20 + 15;
+      const size = Math.random() * 15 + 10;
+      
+      icon.style.left = `${posX}px`;
+      icon.style.animationDelay = `${delay}s`;
+      icon.style.animationDuration = `${duration}s`;
+      icon.style.fontSize = `${size}px`;
+      icon.textContent = digitalIcons[i];
+      
+      cloudContainer.appendChild(icon);
+    }
+  }
+  
+  // إعداد شخصية إكس التفاعلية
+  function setupXCharacter() {
+    const xCharacter = document.getElementById('x-character');
+    const xTooltip = document.getElementById('x-tooltip');
+    const xImage = document.getElementById('x-image');
+    
+    // رسالة ترحيبية عند تحميل الصفحة مع تأثيرات
+    setTimeout(() => {
+      xTooltip.textContent = 'أهلاً! أنا إكس، المساعد الشخصي لرحلة دراسة المزيج التسويقي لكبسولة الذكريات! هنعمل حوار كده مع سعد والمشاهد، يبقى استعد!';
+      xCharacter.classList.add('active');
+      
+      setTimeout(() => {
+        xCharacter.classList.remove('active');
+      }, 5000);
+    }, 1000);
+    
+    // إظهار الرسالة عند النقر على إكس
+    xCharacter.addEventListener('click', function() {
+      const messages = [
+        'يا جماعة والله الفكرة دي هتغيّر مفهوم الذكريات! تخيل تفتح كبسولة خطوبتك بعد 20 سنة!',
+        'سعد قال لي إنه عمل دراسة السوق وعرف إن الناس محتاجة حاجة تحفظ ذكرياتهم بشكل آمن!',
+        'المزيج التسويقي السباعي ده أساس نجاح أي منتج! وإحنا طبقناه على كبسولة الذكريات!',
+        'التسويق العاطفي ده السر! الناس مش بتشتري منتج، بتشتري ذكريات ومشاعر!',
+        'كل التحليلات بتقول إن المنتج ده هينجح! 85% رضا متوقع و4.8 تقييم من 5!',
+        'شوفوا العروض اللي عملناها! من خصومات الخطوبة ليوم الأم ليبرامج الولاء!'
+      ];
+      
+      const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+      xTooltip.textContent = randomMessage;
+      
+      xCharacter.classList.add('active');
+      
+      setTimeout(() => {
+        xCharacter.classList.remove('active');
+      }, 4000);
+    });
+    
+    // تأثير عند المرور بالفأرة
+    xCharacter.addEventListener('mouseenter', function() {
+      xCharacter.style.transform = 'scale(1.1)';
+    });
+    
+    xCharacter.addEventListener('mouseleave', function() {
+      xCharacter.style.transform = 'scale(1)';
+    });
+  }
+  
+  // تفعيل تأثيرات الظهور عند التمرير
+  function setupScrollAnimations() {
+    const animatedElements = document.querySelectorAll('.animate-card');
+    
+    function checkScroll() {
+      animatedElements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.style.opacity = 1;
+        }
+      });
+    }
+    
+    // التحقق عند التحميل وعند التمرير
+    window.addEventListener('load', checkScroll);
+    window.addEventListener('scroll', checkScroll);
+  }
+  
+  // إعداد تفاعل إكس مع عناصر الصفحة
+  function setupXInteractions() {
+    const xCharacter = document.getElementById('x-character');
+    const xTooltip = document.getElementById('x-tooltip');
+    
+    // الحصول على جميع العناصر التي تحتوي على رسالة لإكس
+    const interactiveElements = document.querySelectorAll('[data-x-message]');
+    let timeoutId;
+    
+    // إضافة تفاعل المرور بالفأرة لكل عنصر
+    interactiveElements.forEach(element => {
+      element.addEventListener('mouseenter', function() {
+        // إلغاء المؤقت السابق إذا كان موجوداً
+        clearTimeout(timeoutId);
+        
+        // عرض الرسالة المخصصة للعنصر
+        xTooltip.textContent = this.getAttribute('data-x-message');
+        xCharacter.classList.add('active');
+      });
+      
+      element.addEventListener('mouseleave', function() {
+        // إخفاء الرسالة بعد تأخير بسيط
+        timeoutId = setTimeout(() => {
+          xCharacter.classList.remove('active');
+        }, 800);
+      });
+    });
+  }
+</script>
+</body>
+</html>
